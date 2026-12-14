@@ -1,0 +1,74 @@
+[
+  {
+    "name": "BBC News",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "category": "World",
+    "country": "International"
+  },
+  {
+    "name": "BBC India",
+    "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+    "category": "India",
+    "country": "India"
+  },
+  {
+    "name": "The Guardian - World",
+    "url": "https://www.theguardian.com/world/rss",
+    "category": "World",
+    "country": "International"
+  },
+  {
+    "name": "The Guardian - Business",
+    "url": "https://www.theguardian.com/business/rss",
+    "category": "Business",
+    "country": "International"
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "category": "World",
+    "country": "International"
+  },
+  {
+    "name": "NPR News",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "category": "World",
+    "country": "International"
+  },
+  {
+    "name": "The Hindu - National",
+    "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+    "category": "India",
+    "country": "India"
+  },
+  {
+    "name": "The Hindu - International",
+    "url": "https://www.thehindu.com/news/international/feeder/default.rss",
+    "category": "World",
+    "country": "International"
+  },
+  {
+    "name": "The Hindu - Business",
+    "url": "https://www.thehindu.com/business/feeder/default.rss",
+    "category": "Business",
+    "country": "India"
+  },
+  {
+    "name": "The Hindu - Sports",
+    "url": "https://www.thehindu.com/sport/feeder/default.rss",
+    "category": "Sports",
+    "country": "India"
+  },
+  {
+    "name": "The Hindu - Technology",
+    "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+    "category": "Technology",
+    "country": "India"
+  },
+  {
+    "name": "The Hindu - Entertainment",
+    "url": "https://www.thehindu.com/entertainment/feeder/default.rss",
+    "category": "Entertainment",
+    "country": "India"
+  }
+]

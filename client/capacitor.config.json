@@ -1,0 +1,8 @@
+{
+  "appId": "com.newshub.headlines",
+  "appName": "NewsHub",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
