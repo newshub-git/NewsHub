@@ -10,6 +10,14 @@ const parser = new Parser({
   timeout: 12000,
   headers: {
     "User-Agent": "NewsHubAggregator/1.0 (RSS reader)"
+  },
+  customFields: {
+    item: [
+      ["media:content", "mediaContent", { keepArray: true }],
+      ["media:thumbnail", "mediaThumbnail", { keepArray: true }],
+      ["content:encoded", "contentEncoded"],
+      ["enclosure", "rssEnclosure", { keepArray: true }]
+    ]
   }
 });
 
@@ -30,6 +38,83 @@ function cleanText(value = "") {
     .trim();
 }
 
+// Extract image from RSS news item
+function extractImage(item) {
+  const candidates = [];
+
+  // RSS enclosure
+  const enclosures = [
+    item.enclosure,
+    item.rssEnclosure
+  ].flat().filter(Boolean);
+
+  for (const enclosure of enclosures) {
+    if (enclosure.url) candidates.push(enclosure.url);
+    if (enclosure.$?.url) candidates.push(enclosure.$.url);
+  }
+
+  // RSS media:content
+  const mediaContent = [
+    item.mediaContent
+  ].flat().filter(Boolean);
+
+  for (const media of mediaContent) {
+    if (media?.$.url) candidates.push(media.$.url);
+    if (media?.url) candidates.push(media.url);
+  }
+
+  // RSS media:thumbnail
+  const thumbnails = [
+    item.mediaThumbnail
+  ].flat().filter(Boolean);
+
+  for (const thumb of thumbnails) {
+    if (thumb?.$.url) candidates.push(thumb.$.url);
+    if (thumb?.url) candidates.push(thumb.url);
+  }
+
+  // RSS image field
+  if (item.image?.url) {
+    candidates.push(item.image.url);
+  }
+
+  // HTML content or description
+  const html =
+    item.contentEncoded ||
+    item.content ||
+    item.description ||
+    item.summary ||
+    "";
+
+  if (typeof html === "string") {
+    const match = html.match(
+      /<img[^>]+src=["']([^"']+)["']/i
+    );
+
+    if (match?.[1]) {
+      candidates.push(match[1]);
+    }
+  }
+
+  // Return first valid image URL
+  for (const candidate of candidates) {
+    try {
+      const imageUrl = new URL(candidate, item.link);
+
+      if (
+        imageUrl.protocol === "https:" ||
+        imageUrl.protocol === "http:"
+      ) {
+        return imageUrl.href;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return null;
+}
+
 function normalize(item, feed) {
   const url = item.link || item.guid || "";
   const title = cleanText(item.title || "");
@@ -38,11 +123,15 @@ function normalize(item, feed) {
   if (!title || !url) return null;
 
   const summary = cleanText(
-    item.contentSnippet || item.summary || ""
+    item.contentSnippet ||
+    item.summary ||
+    item.description ||
+    ""
   ).slice(0, 240);
 
   return {
     id: url,
+    image: extractImage(item),
     title,
     url,
     source: feed.name,
@@ -90,16 +179,17 @@ async function refresh() {
   cache = {
     at: Date.now(),
     items,
-    sources: feeds.map((f, i) => ({
-      name: f.name,
-      category: f.category,
-      ok: settled[i].status === "fulfilled"
+    sources: feeds.map((feed, index) => ({
+      name: feed.name,
+      category: feed.category,
+      ok: settled[index].status === "fulfilled"
     }))
   };
 
   return cache;
 }
 
+// Health check
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
@@ -108,6 +198,7 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+// News sources
 app.get("/api/sources", async (_req, res) => {
   try {
     if (!cache.at || Date.now() - cache.at > CACHE_MS) {
@@ -116,12 +207,15 @@ app.get("/api/sources", async (_req, res) => {
 
     res.json(cache.sources);
   } catch (error) {
+    console.error("Sources API error:", error);
+
     res.status(502).json({
       error: "Could not load news sources."
     });
   }
 });
 
+// News API
 app.get("/api/news", async (req, res) => {
   try {
     if (!cache.at || Date.now() - cache.at > CACHE_MS) {
@@ -131,22 +225,24 @@ app.get("/api/news", async (req, res) => {
     const category = String(req.query.category || "All");
     const q = String(req.query.q || "").toLowerCase().trim();
 
+    const requestedLimit = Number(req.query.limit || 60);
     const limit = Math.min(
       100,
-      Math.max(1, Number(req.query.limit || 60))
+      Math.max(1, Number.isFinite(requestedLimit) ? requestedLimit : 60)
     );
 
     let items = cache.items;
 
     if (category !== "All") {
       items = items.filter(
-        x => x.category.toLowerCase() === category.toLowerCase()
+        item =>
+          item.category.toLowerCase() === category.toLowerCase()
       );
     }
 
     if (q) {
-      items = items.filter(x =>
-        `${x.title} ${x.source} ${x.summary}`
+      items = items.filter(item =>
+        `${item.title} ${item.source} ${item.summary}`
           .toLowerCase()
           .includes(q)
       );
@@ -173,6 +269,7 @@ app.get("/api/news", async (req, res) => {
   }
 });
 
+// Manual refresh
 app.post("/api/refresh", async (_req, res) => {
   try {
     await refresh();
@@ -184,6 +281,8 @@ app.post("/api/refresh", async (_req, res) => {
     });
 
   } catch (error) {
+    console.error("Refresh API error:", error);
+
     res.status(502).json({
       ok: false,
       error: error.message
@@ -191,6 +290,9 @@ app.post("/api/refresh", async (_req, res) => {
   }
 });
 
+// Start server
 app.listen(PORT, () => {
-  console.log(`NewsHub API listening on http://localhost:${PORT}`);
+  console.log(
+    `NewsHub API listening on http://localhost:${PORT}`
+  );
 });

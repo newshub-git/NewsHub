@@ -1,2 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#182234;background:#f4f6fa;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0}.app-shell{min-height:100vh}.topbar{height:76px;background:#101827;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1180px)/2),24px);box-shadow:0 3px 18px #10182720}.brand{display:flex;align-items:center;gap:12px}.brand-icon{height:42px;width:42px;border-radius:13px;background:#e44d43;display:grid;place-items:center}.brand b{font:800 22px Manrope}.brand small{display:block;color:#aab4c4;font-size:9px;letter-spacing:1.7px;margin-top:1px}.top-actions{display:flex;align-items:center;gap:20px}.live{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#dce5f2}.live i{display:inline-block;width:7px;height:7px;background:#ef5149;border-radius:50%;margin-right:6px;box-shadow:0 0 0 4px #ef514922}.icon-btn{border:1px solid #394457;background:#1b2638;color:white;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}.layout{max-width:1180px;margin:auto;padding:42px 24px}.intro{background:linear-gradient(115deg,#142239,#233d5c);border-radius:22px;padding:40px 46px;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:235px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#e15b50;margin:0 0 10px}.intro h1{font:800 clamp(34px,5vw,53px)/1.08 Manrope;margin:0;letter-spacing:-2px}.intro h1 em{font-style:normal;color:#f18c76}.sub{color:#c1ccdc;max-width:520px;font-size:14px;line-height:1.7;margin:15px 0 0}.intro-mark{height:150px;width:190px;border:1px solid #ffffff28;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b9cce0;gap:12px;transform:rotate(-12deg);margin-right:35px}.intro-mark span{font-size:10px;letter-spacing:2px}.intro-mark b{color:#f18c76}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:28px 0 30px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:0;background:transparent;padding:10px 14px;border-radius:9px;color:#647187;font-weight:700;cursor:pointer}.tab.active{background:#182b45;color:white}.search-wrap{height:42px;min-width:245px;display:flex;align-items:center;gap:9px;padding:0 13px;background:white;border:1px solid #e4e8ef;border-radius:10px;color:#8490a1}.search-wrap input{border:0;outline:0;width:100%;font:inherit;font-size:12px;color:#182234}.section-head{display:flex;align-items:end;justify-content:space-between}.section-head h2{font:800 25px Manrope;margin:0;letter-spacing:-.7px}.section-head .eyebrow{margin-bottom:6px}.saved-toggle{display:flex;align-items:center;gap:7px;background:white;border:1px solid #e3e8ef;border-radius:9px;padding:9px 12px;color:#526176;font-weight:700;cursor:pointer}.saved-toggle.selected{background:#fff0ee;color:#c64d43;border-color:#ffd6d1}.updated{display:flex;align-items:center;gap:7px;color:#8590a0;font-size:11px;margin:13px 0 17px}.updated span{color:#a3adba}.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.news-card{background:white;border:1px solid #e8ecf2;border-radius:15px;padding:20px 21px;min-height:190px;display:flex;flex-direction:column;box-shadow:0 3px 12px #17243a06;transition:transform .15s,box-shadow .15s}.news-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #17243a0d}.card-top{display:flex;justify-content:space-between;align-items:center}.source{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:#59708b}.new-tag{font-size:9px;letter-spacing:1px;font-weight:800;color:#d34c43;background:#fff0ee;padding:5px 7px;border-radius:5px}.news-card h3{font:700 17px/1.45 Manrope;margin:13px 0 8px;color:#1a273a}.summary{font-size:12px;line-height:1.6;color:#718096;margin:0 0 15px}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid #f0f2f5;color:#9aa4b2;font-size:10px}.card-foot>div{display:flex;align-items:center;gap:12px}.save-btn{border:0;background:transparent;color:#8491a2;cursor:pointer;padding:3px}.read-link{display:flex;align-items:center;gap:5px;color:#d65349;text-decoration:none;font-weight:800;font-size:11px}.loading,.empty,.error{background:white;border:1px solid #e8ecf2;padding:28px;border-radius:14px;color:#778498;text-align:center;margin-top:15px}.error{color:#b43d35}.error button{margin-left:10px;border:0;background:#182b45;color:white;padding:7px 12px;border-radius:7px}footer{display:flex;justify-content:space-between;gap:10px;color:#a1aab7;font-size:10px;padding:30px 2px 12px}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:720px){.topbar{height:66px;padding:0 17px}.layout{padding:20px 15px}.intro{padding:27px 23px;min-height:210px;border-radius:17px}.intro-mark{display:none}.intro h1{font-size:38px}.toolbar{align-items:stretch;flex-direction:column;margin:20px 0 25px}.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.tab{white-space:nowrap}.search-wrap{width:100%}.news-grid{grid-template-columns:1fr}.news-card{padding:18px;min-height:165px}.section-head h2{font-size:22px}.updated{flex-wrap:wrap}.updated span{width:100%;margin-left:20px}footer{flex-direction:column}.live{font-size:9px}}
+/* NewsHub News Images */
+
+.news-image-wrap {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 11px;
+  margin: 14px 0 5px;
+  background: #edf1f6;
+}
+
+.news-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.news-card:hover .news-image {
+  transform: scale(1.04);
+}
+
+.news-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a98aa;
+  font-size: 13px;
+  background: linear-gradient(135deg, #e8edf4, #d8e1ed);
+}
+
+@media (max-width: 720px) {
+  .news-image-wrap {
+    height: 200px;
+  }
+}

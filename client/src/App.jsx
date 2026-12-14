@@ -68,9 +68,15 @@ export default function App() {
   const [updatedAt, setUpdatedAt] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState(
-    () => JSON.parse(localStorage.getItem('newshub-saved') || '[]')
-  );
+
+  const [saved, setSaved] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('newshub-saved') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
   const [showSaved, setShowSaved] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -151,6 +157,7 @@ export default function App() {
           <div className="brand-icon">
             <Newspaper size={22} />
           </div>
+
           <div>
             <b>NewsHub</b>
             <small>{text.tagline}</small>
@@ -177,10 +184,12 @@ export default function App() {
         <section className="intro">
           <div>
             <p className="eyebrow">{text.eyebrow}</p>
+
             <h1>
               {text.heading1}<br />
               <em>{text.heading2}</em>
             </h1>
+
             <p className="sub">{text.subtitle}</p>
           </div>
 
@@ -208,6 +217,7 @@ export default function App() {
 
           <div className="search-wrap">
             <Search size={17} />
+
             <input
               value={query}
               onChange={e => setQuery(e.target.value)}
@@ -263,10 +273,46 @@ export default function App() {
           <div className="news-grid">
             {visible.map(item => (
               <article className="news-card" key={item.id}>
+
                 <div className="card-top">
                   <span className="source">{item.source}</span>
+
                   {isNew(item.publishedAt) && (
                     <span className="new-tag">{text.new}</span>
+                  )}
+                </div>
+
+                {/* NEWS IMAGE */}
+                <div className="news-image-wrap">
+                  {item.image ? (
+                    <>
+                      <img
+                        className="news-image"
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+
+                          const placeholder = e.currentTarget.nextElementSibling;
+
+                          if (placeholder) {
+                            placeholder.style.display = 'flex';
+                          }
+                        }}
+                      />
+
+                      <div
+                        className="news-image-placeholder"
+                        style={{ display: 'none' }}
+                      >
+                        Image unavailable
+                      </div>
+                    </>
+                  ) : (
+                    <div className="news-image-placeholder">
+                      Image unavailable
+                    </div>
                   )}
                 </div>
 
