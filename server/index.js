@@ -5,6 +5,7 @@ import Parser from "rss-parser";
 import feeds from "./feeds.json" with { type: "json" };
 
 const app = express();
+
 const parser = new Parser({
   timeout: 12000,
   headers: {
@@ -19,9 +20,6 @@ const PORT = process.env.PORT || 4000;
 const CACHE_MS = Number(process.env.CACHE_MS || 5 * 60 * 1000);
 
 let cache = { at: 0, items: [], sources: [] };
-
-// Translation cache
-const translationCache = new Map();
 
 function cleanText(value = "") {
   return String(value)
@@ -46,7 +44,6 @@ function normalize(item, feed) {
   return {
     id: url,
     title,
-    originalTitle: title,
     url,
     source: feed.name,
     category: feed.category || "Latest",
@@ -55,67 +52,7 @@ function normalize(item, feed) {
       date && !Number.isNaN(Date.parse(date))
         ? new Date(date).toISOString()
         : null,
-    summary,
-    originalSummary: summary
-  };
-}
-
-// Translate text using MyMemory
-async function translateText(text) {
-  if (!text) return text;
-
-  if (translationCache.has(text)) {
-    return translationCache.get(text);
-  }
-
-  try {
-    const params = new URLSearchParams({
-      q: text,
-      langpair: "en|hi"
-    });
-
-    const response = await fetch(
-      `https://api.mymemory.translated.net/get?${params}`
-    );
-
-    if (!response.ok) {
-      throw new Error("Translation service unavailable");
-    }
-
-    const data = await response.json();
-
-    if (data.responseStatus !== 200) {
-      throw new Error("Translation limit reached or translation failed");
-    }
-
-    const translated = cleanText(
-      data.responseData?.translatedText || text
-    );
-
-    translationCache.set(text, translated);
-
-    return translated;
-  } catch (error) {
-    console.error("Translation error:", error.message);
-    return text;
-  }
-}
-
-// Translate a news item
-async function translateNewsItem(item) {
-  const separator = " NEWSHUBSUMMARYSEPARATOR ";
-
-  const combinedText =
-    `${item.originalTitle}${separator}${item.originalSummary || ""}`;
-
-  const translated = await translateText(combinedText);
-
-  const parts = translated.split(separator);
-
-  return {
-    ...item,
-    title: parts[0]?.trim() || item.originalTitle,
-    summary: parts[1]?.trim() || item.originalSummary
+    summary
   };
 }
 
@@ -166,7 +103,8 @@ async function refresh() {
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    service: "NewsHub API"
+    service: "NewsHub API",
+    language: "English"
   });
 });
 
@@ -192,7 +130,6 @@ app.get("/api/news", async (req, res) => {
 
     const category = String(req.query.category || "All");
     const q = String(req.query.q || "").toLowerCase().trim();
-    const language = String(req.query.lang || "en").toLowerCase();
 
     const limit = Math.min(
       100,
@@ -217,20 +154,9 @@ app.get("/api/news", async (req, res) => {
 
     items = items.slice(0, limit);
 
-    // Hindi translation
-    if (language === "hi") {
-      const translatedItems = [];
-
-      for (const item of items) {
-        translatedItems.push(await translateNewsItem(item));
-      }
-
-      items = translatedItems;
-    }
-
     res.json({
       items,
-      language,
+      language: "en",
       updatedAt: new Date(cache.at).toISOString(),
       total: items.length,
       sources: cache.sources
